@@ -1,16 +1,16 @@
-# Báo cáo Day 14 — <Họ và tên> — <MSSV>
+# Báo cáo Day 14 — Nguyễn Hoàng Thành — 2A202603296
 
-> Sao chép file này thành `report/individual/<MSSV>_<HoTen>.md` (không dấu), ví dụ `2A20260000_NguyenVanAn.md`.
-
-- Mã học viên dùng với `--student`: `<ID>`
-- `seed_tag` trong `frames_A.txt`: `<...>`
+> Sao chép file này thành `report/individual/2A202603296_NguyenHoangThanh.md`
+D14-CEA1144A4E81
+- Mã học viên dùng với `--student`: 03296
+- `seed_tag` trong `frames_A.txt`: 82ac3100fd
 
 ## 1. Dự đoán trước sweep (bước 5b)
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
-- Tham số tôi nghĩ giảm công sửa nhiều nhất: ...
-- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): ...
+- Tham số tôi nghĩ giảm công sửa nhiều nhất: score_thr (tăng từ mức mặc định 0.1 lên khoảng 0.4 – 0.5, kết hợp với min_points ở mức 5 – 10).
+- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Quan sát 3 ảnh BEV tập A (s01f47, s02f27, s03f45) và kết quả đo cấu hình gốc với ref_A.json, số box thừa (false positives) chiếm áp đảo hoàn toàn so với box bị sót. Hầu hết box thừa này nằm ở dải cây phân cách giữa đường, hàng cây vỉa hè, tường rào công trình hoặc xe hai bánh đỗ trên vỉa hè và đều có độ tin cậy score thấp (0.19 – 0.45). Do đó, tăng score_thr lên 0.4 – 0.5 sẽ cắt bỏ được phần lớn số box thừa phải xóa mà hầu như không làm mất các box xe thật (vốn có score > 0.50 và nhiều điểm LiDAR), giúp tổng chi phí sửa giảm mạnh nhất.
 
 ## 2. Tập A: sửa tay và tune
 
